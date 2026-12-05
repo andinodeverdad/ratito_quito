@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An untimed daily puzzle garden for memory, reasoning, and attention.">
+<title>The Garden Edit</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--ink:#203d32;--muted:#46594e;--paper:#faf9f3;--line:#d9ded0;--green:#264c3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.55 system-ui,sans-serif}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.62}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #824c85;outline-offset:4px}
+[hidden]{display:none!important}
+.shell{width:min(1120px,calc(100% - 48px));margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px;flex-wrap:wrap;padding:8px 0}
+.brand{border:0;padding:0;background:none;display:flex;align-items:center;gap:12px;font-family:Georgia,serif;font-size:1.45rem;font-weight:bold;text-align:left}
+.mark{border-radius:50%;background:var(--green);color:white;display:grid;place-items:center;width:39px;height:39px;font:1.5rem Georgia,serif}
+.control,.primary{min-height:50px;border-radius:9px;padding:10px 19px;font-weight:650;border:1px solid #8d9f8f;background:transparent}
+.primary{border-color:var(--green);background:var(--green);color:white}
+.primary:hover{background:#193e2e}
+.control:hover:not(:disabled){background:#e7eddf}
+.text-size{font-size:1rem}
+main{padding:30px 0 36px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.08;margin:0;font-weight:500}
+h1{font-size:clamp(2.6rem,5vw,4.8rem);letter-spacing:-.045em}
+h2{font-size:clamp(1.9rem,4vw,2.75rem);letter-spacing:-.025em}
+h3{font-size:1.55rem}
+p{margin:.7em 0;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.02fr 1fr;border:1px solid #d2dacb;border-radius:19px;overflow:hidden;background:#e7ede0}
+.hero-copy{padding:clamp(24px,5vw,53px)}
+.kicker{font-size:.86rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750;margin:0 0 12px}
+.hero .primary{margin-top:12px}
+.hero-picture{background:#8d9f7e url('garden.jpg') center/cover;min-height:265px}
+.practice-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:34px 0 17px;flex-wrap:wrap}
+.level{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1rem;font-weight:650}
+select{appearance:none;min-height:48px;padding:8px 37px 8px 13px;border:1px solid #8d9f8f;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='10' viewBox='0 0 15 10'%3E%3Cpath d='m2 2 5.5 5.5L13 2' fill='none' stroke='%23203d32' stroke-width='2'/%3E%3C/svg%3E") right 12px center no-repeat}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;padding:22px;border:1px solid var(--line);border-radius:14px;background:#f0eaf2;min-width:0}
+.card:nth-child(2){background:#e8eee4}
+.card:nth-child(3){background:#f4eadc}
+.card:hover{border-color:#526957;box-shadow:0 2px 0 #526957}
+.card-icon{font:1.7rem/1 Georgia,serif;background:#ffffffa6;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;margin-bottom:4px}
+.card-title{font:1.65rem/1.12 Georgia,serif}
+.card-desc{color:var(--muted);font-size:1rem}
+.card-action{font-size:1rem;font-weight:700;margin-top:auto;padding-top:6px;text-decoration:underline;text-underline-offset:.23em}
+footer{border-top:1px solid var(--line);padding:18px 0 29px;font-size:1rem}
+summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:650}
+.panel{max-width:770px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,48px)}
+.game-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.game-top .kicker{margin:0}
+.puzzle{font:1.45rem/1.45 Georgia,serif;background:#edf2e8;border-radius:9px;padding:16px 20px;margin:18px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.choice{border:1px solid #8d9f8f;background:#fafbf8;border-radius:9px;min-height:57px;padding:10px;overflow-wrap:anywhere}
+.choice:hover:not(:disabled){background:#e8efe3}
+.choice[aria-pressed="true"]{background:#d7e6d5;box-shadow:inset 0 0 0 2px #315f47;font-weight:700}
+.choice[aria-pressed="true"]::before{content:"✓ ";font-weight:bold}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.feedback{white-space:pre-line;color:var(--ink)}
+.feedback:not(:empty){background:#edf2e8;border-radius:9px;padding:12px 16px}
+.word-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0;padding:0}
+.word-list li{border-radius:8px;background:#edf2e8;padding:8px 15px;font-weight:650}
+@media(max-width:750px){.hero{grid-template-columns:1fr}.hero-picture{min-height:205px}.cards{grid-template-columns:1fr}.shell{width:calc(100% - 32px)}}
+@media(max-width:420px){.choices{grid-template-columns:1fr}.brand{font-size:1.2rem}.bar{gap:8px}.text-size{padding:8px 10px}}
+</style>
+</head>
+<body>
+<header><div class="shell bar">
+<button class="brand" id="home"><span class="mark" aria-hidden="true">✿</span>The Garden Edit</button>
+<button class="control text-size" id="text-size" aria-pressed="false">Larger text</button>
+</div></header>
+<main class="shell">
+<section id="landing" aria-labelledby="home-title">
+<div class="hero">
+<div class="hero-copy">
+<p class="kicker" id="date"></p>
+<h1 id="home-title" tabindex="-1">The Garden Edit</h1>
+<p>Take a seat and enjoy three little puzzles for memory, reasoning, and attention. Play at your own pace.</p>
+<button id="daily" class="primary">Start today’s puzzles</button>
+</div>
+<div class="hero-picture" role="img" aria-label="A quiet bench surrounded by garden flowers"></div>
+</div>
+<div class="practice-head">
+<h2>Pick a puzzle</h2>
+<label class="level">Difficulty
+<select id="difficulty"><option value="0">Gentle</option><option value="1" selected>Classic</option><option value="2">Challenge</option></select>
+</label>
+</div>
+<div class="cards">
+<button class="card" data-kind="memory"><span class="card-icon" aria-hidden="true">✿</span><span class="card-title">The Market List</span><span class="card-desc">Remember a small list of things to bring home.</span><span class="card-action">Play memory puzzle</span></button>
+<button class="card" data-kind="logic"><span class="card-icon" aria-hidden="true">◇</span><span class="card-title">Garden Patterns</span><span class="card-desc">Work out the rule and find what comes next.</span><span class="card-action">Play reasoning puzzle</span></button>
+<button class="card" data-kind="attention"><span class="card-icon" aria-hidden="true">◎</span><span class="card-title">Spot the Change</span><span class="card-desc">Compare two garden notes and find the one that changed.</span><span class="card-action">Play attention puzzle</span></button>
+</div>
+</section>
+<section id="game" class="panel" aria-labelledby="game-title" hidden></section>
+</main>
+<footer class="shell"><details>
+<summary>About the puzzles</summary>
+<p>The Market List practices recalling words. Garden Patterns practices finding rules. Spot the Change practices comparing details. The puzzles take inspiration from research on practicing specific skills. This game’s effects on cognitive health haven’t been studied. <a href="https://www.nia.nih.gov/health/brain-health/cognitive-health-and-older-adults">National Institute on Aging</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/24417410/">ACTIVE study</a></p>
+</details></footer>
+<script>
+'use strict';
+const titles = {memory:'The Market List',logic:'Garden Patterns',attention:'Spot the Change'};
+const kinds = Object.keys(titles);
+const goods = [
+ ['basil','pears','bread','tea','carrots','honey','oranges','thyme','plums','rice','apples','mint'],
+ ['lemons','oats','sage','onions','figs','coffee','cherries','beans','rosemary','jam','peaches','celery'],
+ ['apricots','parsley','potatoes','dates','crackers','cheese','grapes','beets','walnuts','eggs','ginger','pumpkin']
+];
+const notes = [
+ ['North gate','South gate'],['Clay pots','Glazed pots'],['Morning shade','Afternoon shade'],
+ ['Lavender row','Lilac row'],['Water on Monday','Water on Tuesday'],['Two seed trays','Three seed trays'],
+ ['Plant 12 bulbs','Plant 21 bulbs'],['Bed 3, row 2','Bed 2, row 3'],['Open at 9:15','Open at 9:45'],
+ ['Water every 3 days','Water every 4 days'],['6 inches apart','8 inches apart'],['Bring 14 stakes','Bring 41 stakes']
+];
+const storage = {
+ read(key){try{return localStorage.getItem('garden-' + key)}catch{return null}},
+ write(key,value){try{localStorage.setItem('garden-' + key,value)}catch{}}
+};
+const $ = selector => document.querySelector(selector);
+const game = $('#game');
+const landing = $('#landing');
+const date = new Date();
+const day = [date.getFullYear(),date.getMonth()+1,date.getDate()].join('-');
+$('#date').textContent = new Intl.DateTimeFormat('en',{weekday:'long',month:'long',day:'numeric'}).format(date);
+const savedLevel = storage.read('level');
+if (['0','1','2'].includes(savedLevel)) $('#difficulty').value = savedLevel;
+$('#difficulty').onchange = () => storage.write('level',$('#difficulty').value);
+function setLarge(large){
+ document.documentElement.style.fontSize = large ? '125%' : '';
+ $('#text-size').setAttribute('aria-pressed',large);
+}
+setLarge(storage.read('large') === 'true');
+$('#text-size').onclick = () => {
+ const large = $('#text-size').getAttribute('aria-pressed') === 'false';
+ setLarge(large);
+ storage.write('large',large);
+};
+function seeded(seed){
+ let value = 2166136261;
+ for (const letter of seed) value = Math.imul(value ^ letter.charCodeAt(0),16777619);
+ return () => {
+  value = (Math.imul(value,1664525) + 1013904223) >>> 0;
+  return value / 4294967296;
+ };
+}
+const pick = (random,n) => Math.floor(random()*n);
+function shuffle(values,random){
+ const result = [...values];
+ for(let i=result.length-1;i>0;i--){
+  const j = pick(random,i+1);
+  [result[i],result[j]] = [result[j],result[i]];
+ }
+ return result;
+}
+function memory(level,random){
+ const words = shuffle(goods[pick(random,goods.length)],random);
+ const answers = words.slice(0,level+3);
+ return {
+  answers, options:shuffle(words.slice(0,2*(level+3)),random),
+  hint:'Picture yourself placing each item in a basket. Use “See list again” whenever you like.'
+ };
+}
+function logic(level,random){
+ const start = 2+pick(random,12);
+ const step = 2+pick(random,5);
+ const extra = 2+pick(random,3);
+ const second = step+extra;
+ const terms = [start];
+ for(let i=0;i<4+level;i++){
+  let jump = step;
+  if(level===1 && i%2===1) jump = second;
+  if(level===2) jump = step + i*extra;
+  terms.push(terms[i]+jump);
+ }
+ const answer = terms.pop();
+ const last = terms.at(-1);
+ const rules = [
+  ['Compare each pair of neighboring numbers.', 'Add '+step+' each time.'],
+  ['Work out the jumps between numbers, then look for an alternating pattern.', 'Alternate adding '+step+' and '+second+'.'],
+  ['Look at how much each jump grows.', 'Start by adding '+step+'. Each jump grows by '+extra+'.']
+ ];
+ return {
+  display:terms.join('  ·  ')+'  ·  ?',
+  answers:[String(answer)],
+  options:shuffle([answer,answer+1,answer+extra,last+1],random).map(String),
+  hint:rules[level][0], explanation:rules[level][1]
+ };
+}
+function attention(level,random){
+ const count = level+3;
+ const selected = shuffle(level===2?notes:notes.slice(0,6),random).slice(0,count);
+ const change = pick(random,count);
+ return {
+  original:selected.map(([before])=>before),
+  answers:[String(change)],
+  options:selected.map(([before,after],index)=>index===change?after:before),
+  hint:'Start at the first line. Compare one line at a time.',
+  explanation:'“'+selected[change][0]+'” became “'+selected[change][1]+'.”'
+ };
+}
+const generate = {memory,logic,attention};
+let session;
+let puzzle;
+let chosen;
+let phase;
+let outcome;
+let practiceCounter = 0;
+let progress = {solved:0,revealed:0};
+function showHome(){
+ game.hidden = true;
+ landing.hidden = false;
+ $('#home-title').focus();
+}
+$('#home').onclick = showHome;
+function dailyLabel(){
+ $('#daily').textContent = storage.read('daily-'+day) ? 'Replay today’s puzzles' : 'Start today’s puzzles';
+}
+dailyLabel();
+$('#daily').onclick = () => start(kinds,true);
+document.querySelectorAll('[data-kind]').forEach(button => button.onclick = () => start([button.dataset.kind],false));
+function start(sequence,daily){
+ session = {sequence,daily,index:0,level:Number($('#difficulty').value)};
+ progress = {solved:0,revealed:0};
+ landing.hidden = true;
+ game.hidden = false;
+ nextPuzzle();
+}
+function nextPuzzle(){
+ const kind = session.sequence[session.index];
+ const seed = session.daily ? day : Date.now()+'-'+(++practiceCounter);
+ puzzle = generate[kind](session.level,seeded([seed,kind,session.level].join('/')));
+ chosen = new Set();
+ phase = kind==='memory'?'study':'answer';
+ outcome = '';
+ render();
+}
+function element(tag,content,className){
+ const node = document.createElement(tag);
+ if(content) node.textContent = content;
+ if(className) node.className = className;
+ return node;
+}
+function button(label,callback,style='control'){
+ const node = element('button',label,style);
+ node.type = 'button';
+ node.onclick = callback;
+ return node;
+}
+function frame(label,title){
+ const top = element('div','','game-top');
+ top.append(element('p',label,'kicker'),button('Puzzle menu',showHome));
+ const heading = element('h2',title);
+ heading.id = 'game-title';
+ heading.tabIndex = -1;
+ game.replaceChildren(top,heading);
+ return heading;
+}
+function render(){
+ const kind = session.sequence[session.index];
+ const caption = session.daily ? 'Today’s puzzles · '+(session.index+1)+' of 3' : 'Practice puzzle';
+ const heading = frame(caption,titles[kind]);
+ const actions = element('div','','actions');
+ if(phase==='study'){
+  game.append(element('p','Read the list. When you’re ready, hide it and see what you remember.'));
+  const list = element('ul','','word-list');
+  for(const word of puzzle.answers) list.append(element('li',word));
+  actions.append(button('Hide list and answer',()=>{phase='answer';render()},'primary'));
+  game.append(list,actions);
+  heading.focus();
+  return;
+ }
+ if(kind==='logic'){
+  game.append(element('p','Which number comes next?'),element('p',puzzle.display,'puzzle'));
+ }
+ if(kind==='attention'){
+  game.append(element('p','Compare the original note with the new one. Choose the line in the new note that changed.'));
+  game.append(element('h3','Original note'));
+  const original = element('ol','','puzzle');
+  puzzle.original.forEach(text => original.append(element('li',text)));
+  game.append(original,element('h3','New note'));
+ }
+ if(kind==='memory') game.append(element('p','Choose the '+puzzle.answers.length+' items that were on your list.'));
+ const choices = element('div','','choices');
+ const message = element('p','','feedback');
+ message.setAttribute('role','status');
+ const check = button('Check answer',()=>checkAnswer(message),'primary');
+ check.disabled = phase==='result';
+ for(const [index,text] of puzzle.options.entries()){
+  const value = kind==='attention' ? String(index) : text;
+  const option = button(kind==='attention' ? (index+1)+'. '+text : text,()=>{
+   if(chosen.has(value)) chosen.delete(value);
+   else {
+    if(kind!=='memory') chosen.clear();
+    if(chosen.size===puzzle.answers.length){
+     message.textContent = 'Unselect an item before choosing another.';
+     return;
+    }
+    chosen.add(value);
+   }
+   message.textContent = '';
+   for(const other of choices.children) other.setAttribute('aria-pressed',chosen.has(other.dataset.value));
+  },'choice');
+  option.dataset.value = value;
+  option.setAttribute('aria-pressed',chosen.has(value));
+  option.disabled = phase==='result';
+  choices.append(option);
+ }
+ game.append(choices,message);
+ if(phase==='result'){
+  message.textContent = outcome;
+  if(session.daily) actions.append(button(session.index===2?'Finish today’s puzzles':'Next puzzle',advance,'primary'));
+  else actions.append(button('Play another',nextPuzzle,'primary'));
+ }else{
+  actions.append(check,button('Hint',()=>{message.textContent=puzzle.hint}));
+  if(kind==='memory') actions.append(button('See list again',()=>{chosen.clear();phase='study';render()}));
+  actions.append(button('Show answer',()=>finish(false)));
+ }
+ game.append(actions);
+ if(phase==='result'){
+  message.tabIndex = -1;
+  message.focus();
+ }else heading.focus();
+}
+function checkAnswer(message){
+ if(chosen.size!==puzzle.answers.length){
+  message.textContent = puzzle.answers.length===1 ? 'Choose an answer first.' : 'Choose '+puzzle.answers.length+' items before checking.';
+  return;
+ }
+ if(puzzle.answers.every(answer=>chosen.has(answer))) finish(true);
+ else message.textContent = 'Try again. You can change your answer or use a hint.';
+}
+function finish(solved){
+ const kind = session.sequence[session.index];
+ const answer = kind==='memory' ? 'The list was '+puzzle.answers.join(', ')+'.' :
+  kind==='logic' ? 'The next number is '+puzzle.answers[0]+'. '+puzzle.explanation : puzzle.explanation;
+ if(solved) progress.solved++;
+ else progress.revealed++;
+ outcome = (solved?'That’s right! ':'')+answer;
+ phase = 'result';
+ render();
+}
+function advance(){
+ if(session.index<2){
+  session.index++;
+  nextPuzzle();
+  return;
+ }
+ storage.write('daily-'+day,'done');
+ dailyLabel();
+ const heading = frame('Today’s puzzles','You finished the set');
+ game.append(element('p','Solved: '+progress.solved+' of 3. Answers revealed: '+progress.revealed+'.'));
+ game.append(button('Back to the garden',showHome,'primary'));
+ heading.focus();
+}
+</script>
+</body>
+</html>
