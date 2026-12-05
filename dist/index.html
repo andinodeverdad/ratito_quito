@@ -58,7 +58,7 @@ summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:650}
 .game-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px}
 .game-top .kicker{margin:0}
 .puzzle{font:1.45rem/1.45 Georgia,serif;background:#edf2e8;border-radius:9px;padding:16px 20px;margin:18px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-ol.puzzle{padding-inline-start:2.7rem}
+ol.puzzle,.clue-list{padding-inline-start:2.7rem}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 .choice{border:1px solid #8d9f8f;background:#fafbf8;border-radius:9px;min-height:57px;padding:10px;overflow-wrap:anywhere}
 .choice:hover:not(:disabled){background:#e8efe3}
@@ -102,10 +102,12 @@ ol.puzzle{padding-inline-start:2.7rem}
 </div>
 <section class="english-practice" aria-labelledby="english-title">
 <h2 id="english-title">Un poco de inglés</h2>
-<p>Practique palabras en inglés con las instrucciones en español.</p>
+<p>Juegue con palabras y pistas. Word Links y Plaza Plans se juegan enteramente en inglés.</p>
 <div class="english-actions">
 <button class="control" data-kind="english">Traducir una palabra</button>
 <button class="control" data-kind="englishMemory">Recordar una lista en inglés</button>
+<button class="control" data-kind="wordLinks" lang="en">Word Links</button>
+<button class="control" data-kind="plazaPlans" lang="en">Plaza Plans</button>
 </div>
 </section>
 </section>
@@ -117,7 +119,7 @@ ol.puzzle{padding-inline-start:2.7rem}
 </details></footer>
 <script>
 'use strict';
-const titles = {memory:'La lista del mercado',logic:'Secuencias en el Centro',attention:'¿Qué cambió?',english:'Inglés en el paseo',englishMemory:'La lista en inglés'};
+const titles = {memory:'La lista del mercado',logic:'Secuencias en el Centro',attention:'¿Qué cambió?',english:'Inglés en el paseo',englishMemory:'La lista en inglés',wordLinks:'Word Links',plazaPlans:'Plaza Plans'};
 const kinds = ['memory','logic','attention'];
 const goods = [
  ['chochos','tostado','mote','taxo','babaco','uvillas','tomate de árbol','granadillas','aguacates','mellocos','habas','moras'],
@@ -253,7 +255,56 @@ function english(level,random){
   explanation:'«'+word+'» se dice en inglés:'
  };
 }
-const generate = {memory,logic,attention,english,englishMemory:(level,random)=>memory(level,random,true)};
+const wordLinkRounds = [
+ ['sun',['flower','light','rise'],['moon','blue','day','star']],
+ ['rain',['bow','coat','drop'],['snow','wind','spring','light']],
+ ['book',['case','mark','shop'],['news','school','note','door']],
+ ['tea',['cup','pot','spoon'],['milk','coffee','metal','leaf']],
+ ['snow',['ball','flake','man'],['ice','cloud','rain','stone']],
+ ['foot',['ball','print','step'],['hand','heel','toe','shoe']],
+ ['door',['bell','knob','way'],['window','gate','wall','floor']],
+ ['sea',['shell','weed','shore'],['lake','pond','river','sand']],
+ ['fire',['fly','place','wood'],['camp','smoke','light','torch']],
+ ['water',['fall','proof','melon'],['rain','stone','paper','glass']],
+ ['time',['keeper','table','piece'],['clock','day','note','watch']],
+ ['under',['ground','pass','water'],['mid','deep','sea','down']]
+];
+function wordLinks(level,random){
+ const available = wordLinkRounds.slice(level*4,level*4+4);
+ const [answer,words,alternatives] = available[pick(random,available.length)];
+ return {
+  prompt:'Which word goes before each of these to make three familiar words?',
+  clues:shuffle(words,random).map(word=>'___'+word),
+  answers:[answer],
+  options:shuffle([answer,...shuffle(alternatives,random).slice(0,level+2)],random),
+  hint:'Start with “'+words[0]+'.” Try saying each choice with it.',
+  explanation:'The links are '+words.map(word=>answer+word).join(', ')+'.'
+ };
+}
+const plazaStops = [
+ 'the flower stall','the bakery','the fountain','the bookstore',
+ 'the café','the craft shop','the square','the lookout','the courtyard'
+];
+function plazaPlans(level,random){
+ const order = shuffle(plazaStops,random).slice(0,level+3);
+ const clues = order.slice(1).map((stop,index)=>
+  'Visit '+order[index]+' before '+stop+'.');
+ const position = 1+pick(random,order.length-2);
+ const ordinal = ['first','second','third','fourth'][position];
+ return {
+  prompt:'You’re planning a walk through Quito. Read the clues. Which stop comes '+ordinal+'?',
+  clues:shuffle(clues,random),
+  answers:[order[position]],
+  options:shuffle(order,random),
+  hint:'Find the stop with no other stop before it. Use that as your starting point.',
+  explanation:'The order is '+new Intl.ListFormat('en',{style:'long',type:'conjunction'}).format(order)+'.'
+ };
+}
+const generate = {
+ memory,logic,attention,english,englishMemory:(level,random)=>memory(level,random,true),
+ wordLinks,plazaPlans
+};
+const isEnglishGame = kind => kind==='wordLinks' || kind==='plazaPlans';
 const logicScenes = [
  'En una exposición del Centro Histórico, cada sala tiene un número que sigue esta serie.',
  'En el mercado, una vendedora ordena sus canastas siguiendo esta serie de números.',
@@ -306,9 +357,10 @@ function button(label,callback,style='control'){
  node.onclick = callback;
  return node;
 }
-function frame(label,title){
+function frame(label,title,language='es-EC'){
+ game.lang = language;
  const top = element('div','','game-top');
- top.append(element('p',label,'kicker'),button('Menú de juegos',showHome));
+ top.append(element('p',label,'kicker'),button(language==='en'?'Game menu':'Menú de juegos',showHome));
  const heading = element('h2',title);
  heading.id = 'game-title';
  heading.tabIndex = -1;
@@ -318,8 +370,9 @@ function frame(label,title){
 const isMemory = kind => kind==='memory' || kind==='englishMemory';
 function render(){
  const kind = session.sequence[session.index];
- const caption = session.daily ? 'Retos de hoy · '+(session.index+1)+' de 3' : 'Juego de práctica';
- const heading = frame(caption,titles[kind]);
+ const englishGame = isEnglishGame(kind);
+ const caption = englishGame ? 'Practice puzzle' : session.daily ? 'Retos de hoy · '+(session.index+1)+' de 3' : 'Juego de práctica';
+ const heading = frame(caption,titles[kind],englishGame?'en':'es-EC');
  const actions = element('div','','actions');
  const inEnglish = kind==='english' || kind==='englishMemory';
  if(phase==='study'){
@@ -342,12 +395,17 @@ function render(){
   puzzle.original.forEach(text => original.append(element('li',text)));
   game.append(original,element('h3','Apunte nuevo'));
  }
+ if(englishGame){
+  const clues = element('ul','','puzzle clue-list');
+  for(const clue of puzzle.clues) clues.append(element('li',clue));
+  game.append(element('p',puzzle.prompt),clues);
+ }
  if(kind==='english') game.append(element('p','¿Cómo se dice en inglés?'),element('p',puzzle.word,'puzzle'));
  if(isMemory(kind)) game.append(element('p','Escoja las '+puzzle.answers.length+' cosas que estaban en la lista.'));
  const choices = element('div','','choices');
  const message = element('p','','feedback');
  message.setAttribute('role','status');
- const check = button('Revisar respuesta',()=>checkAnswer(message),'primary');
+ const check = button(englishGame?'Check answer':'Revisar respuesta',()=>checkAnswer(message),'primary');
  check.disabled = phase==='result';
  for(const [index,text] of puzzle.options.entries()){
   const value = kind==='attention' ? String(index) : text;
@@ -379,9 +437,9 @@ function render(){
    message.append(words,document.createTextNode('.'));
   }
   if(session.daily) actions.append(button(session.index===2?'Terminar los retos de hoy':'Siguiente juego',advance,'primary'));
-  else actions.append(button('Jugar otra vez',nextPuzzle,'primary'));
+  else actions.append(button(englishGame?'Play again':'Jugar otra vez',nextPuzzle,'primary'));
  }else{
-  actions.append(check,button('Pista',()=>{
+  actions.append(check,button(englishGame?'Hint':'Pista',()=>{
    if(kind!=='english'){
     message.textContent = puzzle.hint;
     return;
@@ -391,7 +449,7 @@ function render(){
    message.replaceChildren(document.createTextNode('Pista en inglés: '),clue);
   }));
   if(isMemory(kind)) actions.append(button('Volver a ver la lista',()=>{chosen.clear();phase='study';render()}));
-  actions.append(button('Ver la respuesta',()=>finish(false)));
+  actions.append(button(englishGame?'Show answer':'Ver la respuesta',()=>finish(false)));
  }
  game.append(actions);
  if(phase==='result'){
@@ -401,11 +459,11 @@ function render(){
 }
 function checkAnswer(message){
  if(chosen.size!==puzzle.answers.length){
-  message.textContent = puzzle.answers.length===1 ? 'Primero escoja una respuesta.' : 'Escoja '+puzzle.answers.length+' cosas antes de revisar.';
+  message.textContent = isEnglishGame(session.sequence[session.index]) ? 'Choose an answer first.' : puzzle.answers.length===1 ? 'Primero escoja una respuesta.' : 'Escoja '+puzzle.answers.length+' cosas antes de revisar.';
   return;
  }
  if(puzzle.answers.every(answer=>chosen.has(answer))) finish(true);
- else message.textContent = 'Inténtelo de nuevo. Puede cambiar su respuesta o pedir una pista.';
+ else message.textContent = isEnglishGame(session.sequence[session.index]) ? 'Try again. You can change your answer or use a hint.' : 'Inténtelo de nuevo. Puede cambiar su respuesta o pedir una pista.';
 }
 function finish(solved){
  const kind = session.sequence[session.index];
@@ -414,7 +472,8 @@ function finish(solved){
   kind==='logic' ? 'El siguiente número es '+puzzle.answers[0]+'. '+puzzle.explanation : puzzle.explanation;
  if(solved) progress.solved++;
  else progress.revealed++;
- outcome = (solved?'¡Así es! ':'')+answer;
+ const success = isEnglishGame(kind) ? 'That’s right! ' : '¡Así es! ';
+ outcome = (solved?success:'')+answer;
  phase = 'result';
  render();
 }
