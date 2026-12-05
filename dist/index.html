@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="es-EC">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="An untimed daily puzzle garden for memory, reasoning, and attention.">
-<title>The Garden Edit</title>
+<meta name="description" content="Juegos diarios de memoria, lógica y atención inspirados en Quito.">
+<title>Un ratito en Quito</title>
 <link rel="icon" href="data:,">
 <style>
-:root{color-scheme:light;--ink:#203d32;--muted:#46594e;--paper:#faf9f3;--line:#d9ded0;--green:#264c3b}
+:root{color-scheme:light;--ink:#223443;--muted:#3e505d;--paper:#fbf8f0;--line:#d9d4c9;--green:#234b61}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.55 system-ui,sans-serif}
 button,select{font:inherit;color:inherit}
@@ -32,29 +32,33 @@ h1{font-size:clamp(2.6rem,5vw,4.8rem);letter-spacing:-.045em}
 h2{font-size:clamp(1.9rem,4vw,2.75rem);letter-spacing:-.025em}
 h3{font-size:1.55rem}
 p{margin:.7em 0;color:var(--muted)}
-.hero{display:grid;grid-template-columns:1.02fr 1fr;border:1px solid #d2dacb;border-radius:19px;overflow:hidden;background:#e7ede0}
+.hero{display:grid;grid-template-columns:1.02fr 1fr;border:1px solid #d2dacb;border-radius:19px;overflow:hidden;background:#efe5d4}
 .hero-copy{padding:clamp(24px,5vw,53px)}
 .kicker{font-size:.86rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750;margin:0 0 12px}
 .hero .primary{margin-top:12px}
-.hero-picture{background:#8d9f7e url('garden.jpg') center/cover;min-height:265px}
+.hero-picture{background:#c78c72 url('la-ronda.jpg') center/cover;min-height:265px}
 .practice-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:34px 0 17px;flex-wrap:wrap}
 .level{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1rem;font-weight:650}
 select{appearance:none;min-height:48px;padding:8px 37px 8px 13px;border:1px solid #8d9f8f;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='10' viewBox='0 0 15 10'%3E%3Cpath d='m2 2 5.5 5.5L13 2' fill='none' stroke='%23203d32' stroke-width='2'/%3E%3C/svg%3E") right 12px center no-repeat}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;padding:22px;border:1px solid var(--line);border-radius:14px;background:#f0eaf2;min-width:0}
-.card:nth-child(2){background:#e8eee4}
-.card:nth-child(3){background:#f4eadc}
+.card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;padding:22px;border:1px solid var(--line);border-radius:14px;background:#f5e6de;min-width:0}
+.card:nth-child(2){background:#e2ebee}
+.card:nth-child(3){background:#f2ead8}
 .card:hover{border-color:#526957;box-shadow:0 2px 0 #526957}
 .card-icon{font:1.7rem/1 Georgia,serif;background:#ffffffa6;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;margin-bottom:4px}
 .card-title{font:1.65rem/1.12 Georgia,serif}
 .card-desc{color:var(--muted);font-size:1rem}
 .card-action{font-size:1rem;font-weight:700;margin-top:auto;padding-top:6px;text-decoration:underline;text-underline-offset:.23em}
+.english-practice{margin-top:24px;padding:20px 24px;border:1px solid var(--line);border-radius:14px;background:#edf0e6}
+.english-practice h2{font-size:1.85rem}
+.english-actions{display:flex;flex-wrap:wrap;gap:10px}
 footer{border-top:1px solid var(--line);padding:18px 0 29px;font-size:1rem}
 summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:650}
 .panel{max-width:770px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,48px)}
 .game-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px}
 .game-top .kicker{margin:0}
 .puzzle{font:1.45rem/1.45 Georgia,serif;background:#edf2e8;border-radius:9px;padding:16px 20px;margin:18px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+ol.puzzle{padding-inline-start:2.7rem}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 .choice{border:1px solid #8d9f8f;background:#fafbf8;border-radius:9px;min-height:57px;padding:10px;overflow-wrap:anywhere}
 .choice:hover:not(:disabled){background:#e8efe3}
@@ -71,52 +75,86 @@ summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:650}
 </head>
 <body>
 <header><div class="shell bar">
-<button class="brand" id="home"><span class="mark" aria-hidden="true">✿</span>The Garden Edit</button>
-<button class="control text-size" id="text-size" aria-pressed="false">Larger text</button>
+<button class="brand" id="home"><span class="mark" aria-hidden="true">❋</span>Un ratito en Quito</button>
+<button class="control text-size" id="text-size" aria-pressed="false">Letra más grande</button>
 </div></header>
 <main class="shell">
 <section id="landing" aria-labelledby="home-title">
 <div class="hero">
 <div class="hero-copy">
 <p class="kicker" id="date"></p>
-<h1 id="home-title" tabindex="-1">The Garden Edit</h1>
-<p>Take a seat and enjoy three little puzzles for memory, reasoning, and attention. Play at your own pace.</p>
-<button id="daily" class="primary">Start today’s puzzles</button>
+<h1 id="home-title" tabindex="-1">Un ratito en Quito</h1>
+<p>Del mercado al Centro Histórico, tres juegos de memoria, lógica y atención. Tómese su tiempo.</p>
+<button id="daily" class="primary">Jugar los retos de hoy</button>
 </div>
-<div class="hero-picture" role="img" aria-label="A quiet bench surrounded by garden flowers"></div>
+<div class="hero-picture" role="img" aria-label="Ilustración de La Ronda con una calle empedrada, balcones y geranios"></div>
 </div>
 <div class="practice-head">
-<h2>Pick a puzzle</h2>
-<label class="level">Difficulty
-<select id="difficulty"><option value="0">Gentle</option><option value="1" selected>Classic</option><option value="2">Challenge</option></select>
+<h2>Escoja un juego</h2>
+<label class="level">Dificultad
+<select id="difficulty"><option value="0">Suave</option><option value="1" selected>Clásico</option><option value="2">Desafío</option></select>
 </label>
 </div>
 <div class="cards">
-<button class="card" data-kind="memory"><span class="card-icon" aria-hidden="true">✿</span><span class="card-title">The Market List</span><span class="card-desc">Remember a small list of things to bring home.</span><span class="card-action">Play memory puzzle</span></button>
-<button class="card" data-kind="logic"><span class="card-icon" aria-hidden="true">◇</span><span class="card-title">Garden Patterns</span><span class="card-desc">Work out the rule and find what comes next.</span><span class="card-action">Play reasoning puzzle</span></button>
-<button class="card" data-kind="attention"><span class="card-icon" aria-hidden="true">◎</span><span class="card-title">Spot the Change</span><span class="card-desc">Compare two garden notes and find the one that changed.</span><span class="card-action">Play attention puzzle</span></button>
+<button class="card" data-kind="memory"><span class="card-icon" aria-hidden="true">❋</span><span class="card-title">La lista del mercado</span><span class="card-desc">Recuerde qué iba a comprar, entre chochos, taxo y otras cosas ricas.</span><span class="card-action">Jugar a recordar</span></button>
+<button class="card" data-kind="logic"><span class="card-icon" aria-hidden="true">◇</span><span class="card-title">Secuencias en el Centro</span><span class="card-desc">Descubra qué número sigue en una serie inspirada en un paseo por Quito.</span><span class="card-action">Jugar con números</span></button>
+<button class="card" data-kind="attention"><span class="card-icon" aria-hidden="true">◎</span><span class="card-title">¿Qué cambió?</span><span class="card-desc">Compare dos apuntes del paseo y encuentre el detalle que cambió.</span><span class="card-action">Buscar el cambio</span></button>
 </div>
+<section class="english-practice" aria-labelledby="english-title">
+<h2 id="english-title">Un poco de inglés</h2>
+<p>Practique palabras en inglés con las instrucciones en español.</p>
+<div class="english-actions">
+<button class="control" data-kind="english">Traducir una palabra</button>
+<button class="control" data-kind="englishMemory">Recordar una lista en inglés</button>
+</div>
+</section>
 </section>
 <section id="game" class="panel" aria-labelledby="game-title" hidden></section>
 </main>
 <footer class="shell"><details>
-<summary>About the puzzles</summary>
-<p>The Market List practices recalling words. Garden Patterns practices finding rules. Spot the Change practices comparing details. The puzzles take inspiration from research on practicing specific skills. This game’s effects on cognitive health haven’t been studied. <a href="https://www.nia.nih.gov/health/brain-health/cognitive-health-and-older-adults">National Institute on Aging</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/24417410/">ACTIVE study</a></p>
+<summary>Sobre los juegos</summary>
+<p>Estos juegos sirven para practicar la memoria, buscar patrones y fijarse en los detalles. Se inspiran en estudios sobre la práctica de habilidades específicas. Aún no se han estudiado los efectos de este juego en la salud cognitiva. <a href="https://www.nia.nih.gov/health/brain-health/cognitive-health-and-older-adults">Instituto Nacional sobre el Envejecimiento</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/24417410/">Estudio ACTIVE</a></p>
 </details></footer>
 <script>
 'use strict';
-const titles = {memory:'The Market List',logic:'Garden Patterns',attention:'Spot the Change'};
-const kinds = Object.keys(titles);
+const titles = {memory:'La lista del mercado',logic:'Secuencias en el Centro',attention:'¿Qué cambió?',english:'Inglés en el paseo',englishMemory:'La lista en inglés'};
+const kinds = ['memory','logic','attention'];
 const goods = [
- ['basil','pears','bread','tea','carrots','honey','oranges','thyme','plums','rice','apples','mint'],
- ['lemons','oats','sage','onions','figs','coffee','cherries','beans','rosemary','jam','peaches','celery'],
- ['apricots','parsley','potatoes','dates','crackers','cheese','grapes','beets','walnuts','eggs','ginger','pumpkin']
+ ['chochos','tostado','mote','taxo','babaco','uvillas','tomate de árbol','granadillas','aguacates','mellocos','habas','moras'],
+ ['pan de yuca','queso fresco','panela','maíz','choclos','cedrón','hierbaluisa','naranjillas','guayabas','papas chauchas','ají','mandarinas'],
+ ['higos','mortiños','plátanos verdes','zapallo','zambo','culantro','cebolla paiteña','remolachas','camotes','fréjol','ocas','tamarindo']
 ];
 const notes = [
- ['North gate','South gate'],['Clay pots','Glazed pots'],['Morning shade','Afternoon shade'],
- ['Lavender row','Lilac row'],['Water on Monday','Water on Tuesday'],['Two seed trays','Three seed trays'],
- ['Plant 12 bulbs','Plant 21 bulbs'],['Bed 3, row 2','Bed 2, row 3'],['Open at 9:15','Open at 9:45'],
- ['Water every 3 days','Water every 4 days'],['6 inches apart','8 inches apart'],['Bring 14 stakes','Bring 41 stakes']
+ ['Cita en la Plaza Grande','Cita en la plaza de San Francisco'],
+ ['Comprar pan en La Ronda','Comprar pan en San Marcos'],
+ ['Paseo por el Itchimbía','Paseo por el parque El Ejido'],
+ ['Subir al Panecillo','Subir al mirador de Guápulo'],
+ ['Pasar por el Mercado de San Roque','Pasar por el Mercado Central'],
+ ['Tomar un canelazo al volver','Tomar un café al volver'],
+ ['Encontrarnos a las 9:15','Encontrarnos a las 9:45'],
+ ['Comprar 12 humitas','Comprar 21 humitas'],
+ ['Llevar 6 claveles','Llevar 8 claveles'],
+ ['Mesa 3 en la planta 2','Mesa 2 en la planta 3'],
+ ['Reunión el jueves 14','Reunión el jueves 24'],
+ ['Guardar 14 monedas','Guardar 41 monedas']
+];
+const englishWords = [
+ ['balcón','balcony','Look up at the flowers.'],
+ ['campana','bell','You can hear it ring.'],
+ ['mercado','market','A place to buy fruit and vegetables.'],
+ ['plaza','square','An open space where people meet.'],
+ ['colina','hill','You can walk up to the top.'],
+ ['canasta','basket','You can carry fruit in it.'],
+ ['sendero','path','A place to walk.'],
+ ['puente','bridge','It helps you cross a river.'],
+ ['farol','lantern','It lights the way at night.'],
+ ['fuente','fountain','Water flows from it.'],
+ ['adoquín','cobblestone','A stone used to pave a street.'],
+ ['mirador','viewpoint','A spot with a view over the city.'],
+ ['patio','courtyard','An open space surrounded by walls.'],
+ ['tejado','roof','It keeps rain out of a building.'],
+ ['ladera','hillside','The sloping side of a hill.'],
+ ['contraventana','shutter','It closes over a window.']
 ];
 const storage = {
  read(key){try{return localStorage.getItem('garden-' + key)}catch{return null}},
@@ -127,7 +165,7 @@ const game = $('#game');
 const landing = $('#landing');
 const date = new Date();
 const day = [date.getFullYear(),date.getMonth()+1,date.getDate()].join('-');
-$('#date').textContent = new Intl.DateTimeFormat('en',{weekday:'long',month:'long',day:'numeric'}).format(date);
+$('#date').textContent = new Intl.DateTimeFormat('es-EC',{weekday:'long',month:'long',day:'numeric'}).format(date);
 const savedLevel = storage.read('level');
 if (['0','1','2'].includes(savedLevel)) $('#difficulty').value = savedLevel;
 $('#difficulty').onchange = () => storage.write('level',$('#difficulty').value);
@@ -158,12 +196,13 @@ function shuffle(values,random){
  }
  return result;
 }
-function memory(level,random){
- const words = shuffle(goods[pick(random,goods.length)],random);
+function memory(level,random,english=false){
+ const bank = english ? englishWords.map(([,word])=>word) : goods[pick(random,goods.length)];
+ const words = shuffle(bank,random);
  const answers = words.slice(0,level+3);
  return {
   answers, options:shuffle(words.slice(0,2*(level+3)),random),
-  hint:'Picture yourself placing each item in a basket. Use “See list again” whenever you like.'
+  hint:'Imagine que va poniendo cada cosa en la canasta. Puede volver a ver la lista cuando quiera.'
  };
 }
 function logic(level,random){
@@ -181,11 +220,12 @@ function logic(level,random){
  const answer = terms.pop();
  const last = terms.at(-1);
  const rules = [
-  ['Compare each pair of neighboring numbers.', 'Add '+step+' each time.'],
-  ['Work out the jumps between numbers, then look for an alternating pattern.', 'Alternate adding '+step+' and '+second+'.'],
-  ['Look at how much each jump grows.', 'Start by adding '+step+'. Each jump grows by '+extra+'.']
+  ['Compare cada número con el que le sigue.', 'Sume '+step+' cada vez.'],
+  ['Fíjese en cuánto aumenta cada número. Los aumentos se alternan.', 'Sume '+step+' y '+second+' por turnos.'],
+  ['Fíjese en cuánto crece cada salto.', 'Empiece sumando '+step+'. Cada salto aumenta en '+extra+'.']
  ];
  return {
+  scene:logicScenes[pick(random,logicScenes.length)],
   display:terms.join('  ·  ')+'  ·  ?',
   answers:[String(answer)],
   options:shuffle([answer,answer+1,answer+extra,last+1],random).map(String),
@@ -200,11 +240,25 @@ function attention(level,random){
   original:selected.map(([before])=>before),
   answers:[String(change)],
   options:selected.map(([before,after],index)=>index===change?after:before),
-  hint:'Start at the first line. Compare one line at a time.',
-  explanation:'“'+selected[change][0]+'” became “'+selected[change][1]+'.”'
+  hint:'Empiece por la primera línea y compárelas una por una.',
+  explanation:'“'+selected[change][0]+'” cambió a “'+selected[change][1]+'.”'
  };
 }
-const generate = {memory,logic,attention};
+function english(level,random){
+ const bank = level===0 ? englishWords.slice(0,8) : level===1 ? englishWords.slice(0,12) : englishWords;
+ const [[word,answer,clue], ...others] = shuffle(bank,random).slice(0,level+3);
+ return {
+  word, clue, answers:[answer],
+  options:shuffle([answer,...others.map(([,translation])=>translation)],random),
+  explanation:'«'+word+'» se dice en inglés:'
+ };
+}
+const generate = {memory,logic,attention,english,englishMemory:(level,random)=>memory(level,random,true)};
+const logicScenes = [
+ 'En una exposición del Centro Histórico, cada sala tiene un número que sigue esta serie.',
+ 'En el mercado, una vendedora ordena sus canastas siguiendo esta serie de números.',
+ 'En un taller de La Ronda, cada caja se marca con un número de esta serie.'
+];
 let session;
 let puzzle;
 let chosen;
@@ -219,7 +273,7 @@ function showHome(){
 }
 $('#home').onclick = showHome;
 function dailyLabel(){
- $('#daily').textContent = storage.read('daily-'+day) ? 'Replay today’s puzzles' : 'Start today’s puzzles';
+ $('#daily').textContent = storage.read('daily-'+day) ? 'Volver a jugar los retos de hoy' : 'Jugar los retos de hoy';
 }
 dailyLabel();
 $('#daily').onclick = () => start(kinds,true);
@@ -236,7 +290,7 @@ function nextPuzzle(){
  const seed = session.daily ? day : Date.now()+'-'+(++practiceCounter);
  puzzle = generate[kind](session.level,seeded([seed,kind,session.level].join('/')));
  chosen = new Set();
- phase = kind==='memory'?'study':'answer';
+ phase = isMemory(kind)?'study':'answer';
  outcome = '';
  render();
 }
@@ -254,51 +308,55 @@ function button(label,callback,style='control'){
 }
 function frame(label,title){
  const top = element('div','','game-top');
- top.append(element('p',label,'kicker'),button('Puzzle menu',showHome));
+ top.append(element('p',label,'kicker'),button('Menú de juegos',showHome));
  const heading = element('h2',title);
  heading.id = 'game-title';
  heading.tabIndex = -1;
  game.replaceChildren(top,heading);
  return heading;
 }
+const isMemory = kind => kind==='memory' || kind==='englishMemory';
 function render(){
  const kind = session.sequence[session.index];
- const caption = session.daily ? 'Today’s puzzles · '+(session.index+1)+' of 3' : 'Practice puzzle';
+ const caption = session.daily ? 'Retos de hoy · '+(session.index+1)+' de 3' : 'Juego de práctica';
  const heading = frame(caption,titles[kind]);
  const actions = element('div','','actions');
+ const inEnglish = kind==='english' || kind==='englishMemory';
  if(phase==='study'){
-  game.append(element('p','Read the list. When you’re ready, hide it and see what you remember.'));
+  game.append(element('p','Lea la lista. Cuando esté lista, ocúltela y trate de recordar qué decía.'));
   const list = element('ul','','word-list');
   for(const word of puzzle.answers) list.append(element('li',word));
-  actions.append(button('Hide list and answer',()=>{phase='answer';render()},'primary'));
+  if(inEnglish) list.lang = 'en';
+  actions.append(button('Ocultar la lista y responder',()=>{phase='answer';render()},'primary'));
   game.append(list,actions);
   heading.focus();
   return;
  }
  if(kind==='logic'){
-  game.append(element('p','Which number comes next?'),element('p',puzzle.display,'puzzle'));
+  game.append(element('p',puzzle.scene+' ¿Qué número sigue?'),element('p',puzzle.display,'puzzle'));
  }
  if(kind==='attention'){
-  game.append(element('p','Compare the original note with the new one. Choose the line in the new note that changed.'));
-  game.append(element('h3','Original note'));
+  game.append(element('p','Compare los dos apuntes. Escoja la línea que cambió en el apunte nuevo.'));
+  game.append(element('h3','Apunte original'));
   const original = element('ol','','puzzle');
   puzzle.original.forEach(text => original.append(element('li',text)));
-  game.append(original,element('h3','New note'));
+  game.append(original,element('h3','Apunte nuevo'));
  }
- if(kind==='memory') game.append(element('p','Choose the '+puzzle.answers.length+' items that were on your list.'));
+ if(kind==='english') game.append(element('p','¿Cómo se dice en inglés?'),element('p',puzzle.word,'puzzle'));
+ if(isMemory(kind)) game.append(element('p','Escoja las '+puzzle.answers.length+' cosas que estaban en la lista.'));
  const choices = element('div','','choices');
  const message = element('p','','feedback');
  message.setAttribute('role','status');
- const check = button('Check answer',()=>checkAnswer(message),'primary');
+ const check = button('Revisar respuesta',()=>checkAnswer(message),'primary');
  check.disabled = phase==='result';
  for(const [index,text] of puzzle.options.entries()){
   const value = kind==='attention' ? String(index) : text;
   const option = button(kind==='attention' ? (index+1)+'. '+text : text,()=>{
    if(chosen.has(value)) chosen.delete(value);
    else {
-    if(kind!=='memory') chosen.clear();
+    if(!isMemory(kind)) chosen.clear();
     if(chosen.size===puzzle.answers.length){
-     message.textContent = 'Unselect an item before choosing another.';
+     message.textContent = 'Quite una selección antes de escoger otra.';
      return;
     }
     chosen.add(value);
@@ -306,6 +364,7 @@ function render(){
    message.textContent = '';
    for(const other of choices.children) other.setAttribute('aria-pressed',chosen.has(other.dataset.value));
   },'choice');
+  if(inEnglish) option.lang = 'en';
   option.dataset.value = value;
   option.setAttribute('aria-pressed',chosen.has(value));
   option.disabled = phase==='result';
@@ -314,12 +373,25 @@ function render(){
  game.append(choices,message);
  if(phase==='result'){
   message.textContent = outcome;
-  if(session.daily) actions.append(button(session.index===2?'Finish today’s puzzles':'Next puzzle',advance,'primary'));
-  else actions.append(button('Play another',nextPuzzle,'primary'));
+  if(inEnglish){
+   const words = element('span',' '+puzzle.answers.join(', '));
+   words.lang = 'en';
+   message.append(words,document.createTextNode('.'));
+  }
+  if(session.daily) actions.append(button(session.index===2?'Terminar los retos de hoy':'Siguiente juego',advance,'primary'));
+  else actions.append(button('Jugar otra vez',nextPuzzle,'primary'));
  }else{
-  actions.append(check,button('Hint',()=>{message.textContent=puzzle.hint}));
-  if(kind==='memory') actions.append(button('See list again',()=>{chosen.clear();phase='study';render()}));
-  actions.append(button('Show answer',()=>finish(false)));
+  actions.append(check,button('Pista',()=>{
+   if(kind!=='english'){
+    message.textContent = puzzle.hint;
+    return;
+   }
+   const clue = element('span',puzzle.clue);
+   clue.lang = 'en';
+   message.replaceChildren(document.createTextNode('Pista en inglés: '),clue);
+  }));
+  if(isMemory(kind)) actions.append(button('Volver a ver la lista',()=>{chosen.clear();phase='study';render()}));
+  actions.append(button('Ver la respuesta',()=>finish(false)));
  }
  game.append(actions);
  if(phase==='result'){
@@ -329,19 +401,20 @@ function render(){
 }
 function checkAnswer(message){
  if(chosen.size!==puzzle.answers.length){
-  message.textContent = puzzle.answers.length===1 ? 'Choose an answer first.' : 'Choose '+puzzle.answers.length+' items before checking.';
+  message.textContent = puzzle.answers.length===1 ? 'Primero escoja una respuesta.' : 'Escoja '+puzzle.answers.length+' cosas antes de revisar.';
   return;
  }
  if(puzzle.answers.every(answer=>chosen.has(answer))) finish(true);
- else message.textContent = 'Try again. You can change your answer or use a hint.';
+ else message.textContent = 'Inténtelo de nuevo. Puede cambiar su respuesta o pedir una pista.';
 }
 function finish(solved){
  const kind = session.sequence[session.index];
- const answer = kind==='memory' ? 'The list was '+puzzle.answers.join(', ')+'.' :
-  kind==='logic' ? 'The next number is '+puzzle.answers[0]+'. '+puzzle.explanation : puzzle.explanation;
+ const answer = kind==='memory' ? 'En la lista estaban '+puzzle.answers.join(', ')+'.' :
+  kind==='englishMemory' ? 'En la lista estaban:' :
+  kind==='logic' ? 'El siguiente número es '+puzzle.answers[0]+'. '+puzzle.explanation : puzzle.explanation;
  if(solved) progress.solved++;
  else progress.revealed++;
- outcome = (solved?'That’s right! ':'')+answer;
+ outcome = (solved?'¡Así es! ':'')+answer;
  phase = 'result';
  render();
 }
@@ -353,9 +426,9 @@ function advance(){
  }
  storage.write('daily-'+day,'done');
  dailyLabel();
- const heading = frame('Today’s puzzles','You finished the set');
- game.append(element('p','Solved: '+progress.solved+' of 3. Answers revealed: '+progress.revealed+'.'));
- game.append(button('Back to the garden',showHome,'primary'));
+ const heading = frame('Retos de hoy','¡Terminó los retos de hoy!');
+ game.append(element('p','Juegos resueltos: '+progress.solved+' de 3. Respuestas consultadas: '+progress.revealed+'.'));
+ game.append(button('Volver a Quito',showHome,'primary'));
  heading.focus();
 }
 </script>
