@@ -164,7 +164,7 @@ ol.puzzle,.clue-list{padding-inline-start:2.7rem}
 <div class="cards">
 <button class="card" data-kind="memory"><span class="card-icon" aria-hidden="true">❋</span><span class="card-title">La lista del mercado</span><span class="card-desc">Recuerde qué iba a comprar, entre chochos, taxo y otras cosas ricas.</span><span class="card-action">Jugar a recordar</span></button>
 <button class="card" data-kind="logic"><span class="card-icon" aria-hidden="true">◇</span><span class="card-title">Secuencias en el Centro</span><span class="card-desc">Descubra qué número sigue en una serie inspirada en un paseo por Quito.</span><span class="card-action">Jugar con números</span></button>
-<button class="card" data-kind="attention"><span class="card-icon" aria-hidden="true">◎</span><span class="card-title">¿Qué cambió?</span><span class="card-desc">Compare dos apuntes del paseo y encuentre el detalle que cambió.</span><span class="card-action">Buscar el cambio</span></button>
+<button class="card" data-kind="attention"><span class="card-icon" aria-hidden="true">◎</span><span class="card-title">¿Qué cambió?</span><span class="card-desc">Encuentre el detalle que cambió en apuntes en español e inglés.</span><span class="card-action">Buscar el cambio</span></button>
 </div>
 <section class="english-practice" aria-labelledby="english-title">
 <h2 id="english-title">Un poco de inglés</h2>
@@ -192,19 +192,144 @@ const goods = [
  ['pan de yuca','queso fresco','panela','maíz','choclos','cedrón','hierbaluisa','naranjillas','guayabas','papas chauchas','ají','mandarinas'],
  ['higos','mortiños','plátanos verdes','zapallo','zambo','culantro','cebolla paiteña','remolachas','camotes','fréjol','ocas','tamarindo']
 ];
-const notes = [
- ['Cita en la Plaza Grande','Cita en la plaza de San Francisco'],
- ['Comprar pan en La Ronda','Comprar pan en San Marcos'],
- ['Paseo por el Itchimbía','Paseo por el parque El Ejido'],
- ['Subir al Panecillo','Subir al mirador de Guápulo'],
- ['Pasar por el Mercado de San Roque','Pasar por el Mercado Central'],
- ['Tomar un canelazo al volver','Tomar un café al volver'],
- ['Encontrarnos a las 9:15','Encontrarnos a las 9:45'],
- ['Comprar 12 humitas','Comprar 21 humitas'],
- ['Llevar 6 claveles','Llevar 8 claveles'],
- ['Mesa 3 en la planta 2','Mesa 2 en la planta 3'],
- ['Reunión el jueves 14','Reunión el jueves 24'],
- ['Guardar 14 monedas','Guardar 41 monedas']
+// Each note has four parts: opening, original detail, new detail, and ending.
+const attentionGroups = [
+ {
+  // Quito, Ecuador
+  lang:'es-EC',
+  notes:[
+   ['En el mercado de Iñaquito pedimos jugo de ','taxo','naranjilla','.'],
+   ['En La Ronda compramos ','tres','cuatro',' quesadillas.'],
+   ['En Guápulo vimos un balcón con geranios ','rojos','rosados','.'],
+   ['En la Plaza Grande nos sentamos ','al sol','a la sombra','.'],
+   ['Desde el Panecillo tomamos ','dos','cuatro',' fotos.'],
+   ['En La Floresta pedimos el chocolate ','caliente','frío','.'],
+   ['En el Mercado Central compramos ','mortiños','uvillas','.'],
+   ['Para ir al Itchimbía llevé la chompa ','azul','gris','.'],
+   ['En el mercado de Santa Clara compré ','cedrón','hierbaluisa','.'],
+   ['Quedamos en San Francisco a las ','10:15','10:45','.'],
+   ['En San Marcos dibujé una puerta ','verde','azul','.'],
+   ['En el parque La Carolina volamos una cometa ','amarilla','naranja','.'],
+   ['Para el paseo por El Ejido llevamos ','pan de yuca','empanadas','.'],
+   ['En la García Moreno contamos ','cinco','seis',' cruces.'],
+   ['En La Tola anoté la dirección en una libreta ','negra','verde','.'],
+   ['En el mercado de San Roque compré ','una libra','media libra',' de mote.'],
+   ['Al salir de la Basílica llamé a mi ','hermana','prima','.'],
+   ['Cerca de Santo Domingo compré ','dos','tres',' postales.'],
+   ['En la plaza del Teatro nos vimos el ','martes','jueves','.'],
+   ['Desde el Teleférico miramos hacia ','el norte','el sur','.'],
+   ['En el parque Metropolitano guardé el mapa en ','la mochila','el bolsillo','.'],
+   ['Para la merienda en Cumbayá traje mermelada de ','mora','guayaba','.'],
+   ['Junto al Churo de La Alameda vi una bicicleta ','blanca','amarilla','.'],
+   ['En Cotocollao compré queso fresco para el ','desayuno','almuerzo','.'],
+   ['En San Blas pedimos el canelazo ','sin azúcar','con poca azúcar','.'],
+   ['Cita en ','la Plaza Grande','la plaza de San Francisco',''],
+   ['Comprar pan en ','La Ronda','San Marcos',''],
+   ['Paseo por ','el Itchimbía','el parque El Ejido',''],
+   ['Subir ','al Panecillo','al mirador de Guápulo',''],
+   ['Pasar por el Mercado ','de San Roque','Central',''],
+   ['Tomar un ','canelazo','café',' al volver'],
+   ['Encontrarnos a las ','9:15','9:45',''],
+   ['Comprar ','12','21',' humitas'],
+   ['Llevar ','6','8',' claveles'],
+   ['Mesa 3 en la planta ','2','3',''],
+   ['Reunión el jueves ','14','24',''],
+   ['Guardar ','14','41',' monedas']
+  ]
+ },
+ {
+  // South America outside Quito
+  lang:'es-419',
+  notes:[
+   ['En Barranco fotografié el puente ','al atardecer','al amanecer','.'],
+   ['En Lima pedí un vaso de chicha morada ','con hielo','sin hielo','.'],
+   ['En el mercado de San Pedro, en Cusco, compré ','maíz','quinua','.'],
+   ['En Arequipa guardé ','dos','tres',' fotos del Misti.'],
+   ['En Puno elegí una bufanda ','morada','granate','.'],
+   ['En La Paz llevé el mapa del teleférico en ','la mano','el bolsillo','.'],
+   ['En Cochabamba compramos ','tres','cuatro',' salteñas.'],
+   ['En Sucre fotografié una ventana con flores ','blancas','rosadas','.'],
+   ['En Santiago nos encontramos en Lastarria a las ','5:30','5:45','.'],
+   ['En Valparaíso dibujé una casa ','celeste','turquesa','.'],
+   ['En la feria de Temuco compramos merkén ','suave','picante','.'],
+   ['En San Telmo encontré un tango en un disco ','negro','rojo','.'],
+   ['En La Boca compré una postal de Caminito ','vertical','horizontal','.'],
+   ['En Mendoza llevamos ','uvas','duraznos',' para la merienda.'],
+   ['En Bariloche elegimos una caja de ','ocho','seis',' chocolates.'],
+   ['En la rambla de Montevideo cebamos mate ','a la sombra','al sol','.'],
+   ['En el Parque Rodó dibujé junto ','al lago','al camino','.'],
+   ['En el Mercado del Puerto pedimos la cuenta a las ','2:10','2:20','.'],
+   ['Para subir a Monserrate en Bogotá llevé una gorra ','azul','verde','.'],
+   ['En Medellín pedí una arepa ','con queso','sin queso','.'],
+   ['En Cartagena vi una puerta de madera ','roja','amarilla','.'],
+   ['En la feria de Asunción compré un ñandutí ','blanco','crema','.'],
+   ['En Cuenca caminé junto al Tomebamba el ','sábado','domingo','.'],
+   ['En el malecón de Guayaquil compré ','agua','jugo',' para el paseo.'],
+   ['En Manta pedimos el ceviche ','para llevar','para comer allí','.']
+  ]
+ },
+ {
+  // Phoenix, Arizona
+  lang:'en-US',
+  notes:[
+   ['I packed ','two','three',' bottles of water for Papago Park.'],
+   ['We reached Hole-in-the-Rock ','before','after',' sunrise.'],
+   ['At the Desert Botanical Garden, I sketched a ','saguaro','prickly pear','.'],
+   ['I took a ','wide','close-up',' photo of the Papago buttes.'],
+   ['At Phoenix Zoo, we paused to watch the ','giraffes','zebras','.'],
+   ['I packed a ','blue','gray',' sun hat for South Mountain.'],
+   ['We reached Dobbins Lookout at ','8:15','8:50',' a.m.'],
+   ['I laced up my ','black','brown',' boots for Piestewa Peak.'],
+   ['At Encanto Park, we found a bench ','by the water','under a tree','.'],
+   ['For our Steele Indian School Park picnic, I brought ','peaches','plums','.'],
+   ['I spotted a mural on Roosevelt Row with a ','red','gold',' sun.'],
+   ['I tucked the Heard Museum map into my ','backpack','jacket','.'],
+   ['At Phoenix Art Museum, we started ','upstairs','downstairs','.'],
+   ['I returned ','one','two',' books at Burton Barr Central Library.'],
+   ['At the Japanese Friendship Garden, I counted ','five','six',' koi.'],
+   ['We met near Heritage Square at ','11:20','11:40','.'],
+   ['I bought a bag of Arizona dates ','with pits','without pits','.'],
+   ['At the Phoenix farmers market, I picked ','green','red',' chiles.'],
+   ['Near Grand Avenue, I ordered my horchata ','with ice','without ice','.'],
+   ['I asked for ','mild','hot',' salsa with my Phoenix breakfast burrito.'],
+   ['I packed my ','sunglasses','binoculars',' for a Phoenix canal walk.'],
+   ['A Phoenix monsoon left a puddle beside the ','curb','gate','.'],
+   ['At Phoenix Sky Harbor, I waited in Terminal ','3','4','.'],
+   ['We caught the downtown Phoenix light rail heading ','east','west','.'],
+   ['I put my Phoenix Suns ticket in my ','wallet','phone case','.']
+  ]
+ },
+ {
+  // Evanston, Illinois
+  lang:'en-US',
+  notes:[
+   ['I wore a ','wool hat','baseball cap',' to the Evanston lakefront.'],
+   ['We stopped at Clark Street Beach ','before','after',' breakfast.'],
+   ['At Lee Street Beach, I found ','three','four',' smooth stones.'],
+   ['I packed the ','striped','plain',' towel for Greenwood Beach.'],
+   ['At Lighthouse Beach, we sat ','near the path','near the water','.'],
+   ['I drew the Grosse Point Lighthouse in ','pencil','ink','.'],
+   ['At Dawes Park, we set our picnic blanket ','in the shade','in the sun','.'],
+   ['For a Lake Michigan walk, I packed a ','scarf','windbreaker','.'],
+   ['We watched the ','sunrise','sailboats',' from Evanston’s lakefront.'],
+   ['I counted ','two','three',' sailboats near Northwestern’s Lakefill.'],
+   ['On Northwestern’s campus, we met by the arch at ','noon','one o’clock','.'],
+   ['We met on Sheridan Road ','before','after',' the campus concert.'],
+   ['At Merrick Rose Garden, I photographed ','pink','yellow',' roses.'],
+   ['At the Evanston farmers market, I chose ','Honeycrisp','Gala',' apples.'],
+   ['At Evanston Public Library, I checked out ','a mystery','a biography','.'],
+   ['I used a ','blue','green',' bookmark for my Evanston library book.'],
+   ['On Main Street, I picked up a ','plain','sesame',' bagel.'],
+   ['Near Dempster Street, I ordered a coffee ','with milk','with cream','.'],
+   ['On Central Street, I bought ','two','four',' lemon cookies.'],
+   ['At Davis station, we took the Purple Line ','north','south','.'],
+   ['We waited for the Metra at Main Street until ','4:10','4:40','.'],
+   ['I cycled along the North Shore Channel Trail on ','Saturday','Sunday','.'],
+   ['In downtown Evanston, I mailed the postcard ','before','after',' lunch.'],
+   ['I brought ','a thermos','a water bottle',' to the Evanston outdoor concert.'],
+   ['At the Main-Dempster Mile, I bought a gift for my ','aunt','cousin','.']
+  ]
+ }
 ];
 const englishWords = [
  ['balcón','balcony','Look up at the flowers.'],
@@ -302,14 +427,22 @@ function logic(level,random){
 }
 function attention(level,random){
  const count = level+3;
- const selected = shuffle(level===2?notes:notes.slice(0,6),random).slice(0,count);
+ const pools = shuffle(attentionGroups,random).map(group=>({
+  lang:group.lang, notes:shuffle(group.notes,random)
+ }));
+ // Draw from different places before taking a second note from any one place.
+ const selected = shuffle(Array.from({length:count},(_,index)=>{
+  const {lang,notes} = pools[index%pools.length];
+  const [opening,before,after,ending] = notes.pop();
+  return {original:opening+before+ending,changed:opening+after+ending,lang};
+ }),random);
  const change = pick(random,count);
  return {
-  original:selected.map(([before])=>before),
+  original:selected.map(note=>note.original),
   answers:[String(change)],
-  options:selected.map(([before,after],index)=>index===change?after:before),
-  hint:'Empiece por la primera línea y compárelas una por una.',
-  explanation:'“'+selected[change][0]+'” cambió a “'+selected[change][1]+'.”'
+  options:selected.map((note,index)=>index===change?note.changed:note.original),
+  languages:selected.map(note=>note.lang),
+  hint:'Empiece por la primera línea y compárelas una por una.'
  };
 }
 function english(level,random){
@@ -417,6 +550,11 @@ function element(tag,content,className){
  if(className) node.className = className;
  return node;
 }
+function attentionText(tag,text,index){
+ const node = element(tag,text);
+ node.lang = puzzle.languages[index];
+ return node;
+}
 function button(label,callback,style='control'){
  const node = element('button',label,style);
  node.type = 'button';
@@ -461,7 +599,7 @@ function render(){
    element('h3','Apunte original','attention-desktop')
   );
   const original = element('ol','','puzzle attention-desktop');
-  puzzle.original.forEach(text => original.append(element('li',text)));
+  puzzle.original.forEach((text,index)=>original.append(attentionText('li',text,index)));
   game.append(original,element('h3','Apunte nuevo','attention-desktop'));
  }
  if(englishGame){
@@ -478,7 +616,7 @@ function render(){
  check.disabled = phase==='result';
  for(const [index,text] of puzzle.options.entries()){
   const value = kind==='attention' ? String(index) : text;
-  const option = button(kind==='attention' ? (index+1)+'. '+text : text,()=>{
+  const option = button(text,()=>{
    if(chosen.has(value)) chosen.delete(value);
    else {
     if(!isMemory(kind)) chosen.clear();
@@ -493,10 +631,12 @@ function render(){
   },'choice');
   if(kind==='attention'){
    const before = element('span','','attention-before');
-   before.append(element('span','Original','attention-pair-label'),element('span',puzzle.original[index]));
+   before.append(element('span','Original','attention-pair-label'),attentionText('span',puzzle.original[index],index));
    const after = element('span','','attention-after-label');
-   after.append(element('span','Nuevo','attention-pair-label'),element('span',text));
-   option.replaceChildren(element('span',option.textContent,'attention-desktop'),before,after);
+   after.append(element('span','Nuevo','attention-pair-label'),attentionText('span',text,index));
+   const numbered = element('span',(index+1)+'. ','attention-desktop');
+   numbered.append(attentionText('span',text,index));
+   option.replaceChildren(numbered,before,after);
   }
   if(inEnglish) option.lang = 'en';
   option.dataset.value = value;
@@ -507,6 +647,11 @@ function render(){
  game.append(choices,message);
  if(phase==='result'){
   message.textContent = outcome;
+  if(kind==='attention'){
+   const changed = Number(puzzle.answers[0]);
+   message.append('Original: «',attentionText('span',puzzle.original[changed],changed),
+    '»\nNuevo: «',attentionText('span',puzzle.options[changed],changed),'»');
+  }
   if(inEnglish){
    const words = element('span',' '+puzzle.answers.join(', '));
    words.lang = 'en';
@@ -545,6 +690,7 @@ function finish(solved){
  const kind = session.sequence[session.index];
  const answer = kind==='memory' ? 'En la lista estaban '+puzzle.answers.join(', ')+'.' :
   kind==='englishMemory' ? 'En la lista estaban:' :
+  kind==='attention' ? '' :
   kind==='logic' ? 'El siguiente número es '+puzzle.answers[0]+'. '+puzzle.explanation : puzzle.explanation;
  if(solved) progress.solved++;
  else progress.revealed++;
