@@ -65,6 +65,17 @@ summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:650}
 .game-top .kicker{margin:0}
 .puzzle{font:1.45rem/1.45 Georgia,serif;background:#edf2e8;border-radius:9px;padding:16px 20px;margin:18px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 ol.puzzle,.clue-list{padding-inline-start:2.7rem}
+.emoji-sequence{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding-inline:12px}
+.emoji-sequence li{
+ display:grid;place-items:center;min-width:2rem;min-height:2rem;
+ background:#fff;border-radius:6px;padding:2px 3px;
+}
+.sequence-emoji{font-size:1.45rem;line-height:1.2}
+.emoji-choice{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.visually-hidden{
+ position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+ overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 .choice{border:1px solid #8d9f8f;background:#fafbf8;border-radius:9px;min-height:57px;padding:10px;overflow-wrap:anywhere}
 .choice:hover:not(:disabled){background:#e8efe3}
@@ -179,7 +190,7 @@ ol.puzzle,.clue-list{padding-inline-start:2.7rem}
 </div>
 <div class="cards">
 <button class="card" data-kind="memory"><span class="card-icon" aria-hidden="true">❋</span><span class="card-title">La lista del mercado</span><span class="card-desc">Recuerde qué iba a comprar, entre chochos, taxo y otras cosas ricas.</span><span class="card-action">Jugar a recordar</span></button>
-<button class="card" data-kind="logic"><span class="card-icon" aria-hidden="true">◇</span><span class="card-title">Secuencias en el Centro</span><span class="card-desc">Descubra qué número sigue en una serie inspirada en un paseo por Quito.</span><span class="card-action">Jugar con números</span></button>
+<button class="card" data-kind="logic"><span class="card-icon" aria-hidden="true">◇</span><span class="card-title">Secuencias en el Centro</span><span class="card-desc">Descubra qué emoji o número sigue en una serie inspirada en Quito.</span><span class="card-action">Jugar con secuencias</span></button>
 <button class="card" data-kind="attention"><span class="card-icon" aria-hidden="true">◎</span><span class="card-title">¿Qué cambió?</span><span class="card-desc">Encuentre el detalle que cambió en apuntes en español e inglés.</span><span class="card-action">Buscar el cambio</span></button>
 </div>
 <section class="english-practice" aria-labelledby="english-title">
@@ -554,6 +565,30 @@ function logic(level,random){
   hint:rules[level][0], explanation:rules[level][1]
  };
 }
+const sequenceEmojis = {
+ flor:'🌼', campana:'🔔', pan:'🥖', canasta:'🧺',
+ cometa:'🪁', taza:'☕', pera:'🍐', guitarra:'🎸'
+};
+function emojiLogic(level,random){
+ const options = shuffle(Object.keys(sequenceEmojis),random).slice(0,4);
+ const [first,second,third,marker] = options;
+ const cycles = [[first,second],[first,first,second,third],[first,marker,second,marker,third,marker]];
+ const cycle = cycles[level];
+ const shown = level===0 ? 5 : (level===1 ? 8 : 10)+pick(random,3);
+ const answer = cycle[shown%cycle.length];
+ const hints = [
+  'Busque dos figuras que se alternan.',
+  'Busque un grupo de cuatro figuras que vuelve a empezar.',
+  'Fíjese en la figura que aparece en todos los lugares pares. ¿En qué orden aparecen las demás?'
+ ];
+ return {
+  emojiTerms:Array.from({length:shown},(_,index)=>cycle[index%cycle.length]),
+  answers:[answer],
+  options:shuffle(options,random),
+  hint:hints[level],
+  explanation:'Sigue: '+answer+'. Se repite este grupo: '+cycle.join(', ')+'.'
+ };
+}
 function attention(level,random){
  const count = level+3;
  const pools = shuffle(attentionGroups,random).map(group=>({
@@ -721,7 +756,11 @@ dailyLabel();
 $('#daily').onclick = () => start(kinds,true);
 document.querySelectorAll('[data-kind]').forEach(button => button.onclick = () => start([button.dataset.kind],false));
 function start(sequence,daily){
- session = {sequence,daily,index:0,level:Number($('#difficulty').value)};
+ const calendarDay = Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000;
+ session = {
+  sequence,daily,index:0,level:Number($('#difficulty').value),
+  logicFormat:daily && calendarDay%2===0 ? 'numbers' : 'emoji'
+ };
  progress = {solved:0,revealed:0};
  landing.hidden = true;
  game.hidden = false;
@@ -730,7 +769,8 @@ function start(sequence,daily){
 function nextPuzzle(){
  const kind = session.sequence[session.index];
  const seed = session.daily ? day : Date.now()+'-'+(++practiceCounter);
- puzzle = generate[kind](session.level,seeded([seed,kind,session.level].join('/')));
+ const makePuzzle = kind==='logic' && session.logicFormat==='emoji' ? emojiLogic : generate[kind];
+ puzzle = makePuzzle(session.level,seeded([seed,kind,session.level].join('/')));
  chosen = new Set();
  phase = isMemory(kind)?'study':'answer';
  outcome = null;
@@ -741,6 +781,11 @@ function element(tag,content,className){
  if(content) node.textContent = content;
  if(className) node.className = className;
  return node;
+}
+function sequenceIcon(name){
+ const icon = element('span',sequenceEmojis[name],'sequence-emoji');
+ icon.setAttribute('aria-hidden','true');
+ return icon;
 }
 function attentionText(tag,text,index){
  const node = element(tag,text);
@@ -782,7 +827,42 @@ function render(){
   return;
  }
  if(kind==='logic'){
-  game.append(element('p',puzzle.scene+' ¿Qué número sigue?'),element('p',puzzle.display,'puzzle'));
+  if(!session.daily){
+   const label = element('label','Tipo de secuencia','level');
+   const format = element('select');
+   format.id = 'sequence-format';
+   for(const [value,text] of [['emoji','Emojis'],['numbers','Números']]){
+    const option = element('option',text);
+    option.value = value;
+    format.append(option);
+   }
+   format.value = session.logicFormat;
+   format.onchange = () => {
+    session.logicFormat = format.value;
+    nextPuzzle();
+    $('#sequence-format').focus();
+   };
+   label.append(format);
+   game.append(label);
+  }
+  if(puzzle.emojiTerms){
+   const sequence = element('ol','','puzzle emoji-sequence');
+   sequence.setAttribute('role','list');
+   sequence.setAttribute('aria-label','Secuencia de emojis');
+   for(const name of puzzle.emojiTerms){
+    const term = element('li');
+    term.append(sequenceIcon(name),element('span',name,'visually-hidden'));
+    sequence.append(term);
+   }
+   const missing = element('li');
+   const question = element('span','?');
+   question.setAttribute('aria-hidden','true');
+   missing.append(question,element('span','Figura que falta','visually-hidden'));
+   sequence.append(missing);
+   game.append(element('p','En La Ronda preparan una guirnalda de figuras. ¿Qué emoji sigue?'),sequence);
+  }else{
+   game.append(element('p',puzzle.scene+' ¿Qué número sigue?'),element('p',puzzle.display,'puzzle'));
+  }
  }
  if(kind==='attention'){
   game.append(
@@ -829,6 +909,10 @@ function render(){
    const numbered = element('span',(index+1)+'. ','attention-desktop');
    numbered.append(attentionText('span',text,index));
    option.replaceChildren(numbered,before,after);
+  }
+  if(puzzle.emojiTerms){
+   option.className = 'choice emoji-choice';
+   option.replaceChildren(sequenceIcon(text),element('span',text));
   }
   if(inEnglish) option.lang = 'en';
   option.dataset.value = value;
@@ -891,7 +975,7 @@ function finish(solved){
  const answer = kind==='memory' ? 'En la lista estaban '+puzzle.answers.join(', ')+'.' :
   kind==='englishMemory' ? 'En la lista estaban:' :
   kind==='attention' ? '' :
-  kind==='logic' ? 'El siguiente número es '+puzzle.answers[0]+'. '+puzzle.explanation : puzzle.explanation;
+  kind==='logic' && !puzzle.emojiTerms ? 'El siguiente número es '+puzzle.answers[0]+'. '+puzzle.explanation : puzzle.explanation;
  if(solved) progress.solved++;
  else progress.revealed++;
  outcome = {solved,answer};
