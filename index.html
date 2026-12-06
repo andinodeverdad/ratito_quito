@@ -142,7 +142,7 @@ ol.puzzle,.clue-list{padding-inline-start:2.7rem}
 <body>
 <header><div class="shell bar">
 <button class="brand" id="home"><span class="mark" aria-hidden="true">❋</span>Un ratito en Quito</button>
-<button class="control text-size" id="text-size" aria-pressed="false">Letra grande</button>
+<button class="control text-size" id="text-size">Letra grande</button>
 </div></header>
 <main class="shell">
 <section id="landing" aria-labelledby="home-title">
@@ -473,15 +473,17 @@ $('#date').textContent = new Intl.DateTimeFormat('es-EC',{weekday:'long',month:'
 const savedLevel = storage.read('level');
 if (['0','1','2'].includes(savedLevel)) $('#difficulty').value = savedLevel;
 $('#difficulty').onchange = () => storage.write('level',$('#difficulty').value);
-function setLarge(large){
- document.documentElement.style.fontSize = large ? '125%' : '';
- $('#text-size').setAttribute('aria-pressed',large);
+const textSizeButton = $('#text-size');
+let largeText = storage.read('large') === 'true';
+function updateTextSize(){
+ document.documentElement.style.fontSize = largeText ? '125%' : '';
+ textSizeButton.textContent = largeText ? 'Letra chica' : 'Letra grande';
 }
-setLarge(storage.read('large') === 'true');
-$('#text-size').onclick = () => {
- const large = $('#text-size').getAttribute('aria-pressed') === 'false';
- setLarge(large);
- storage.write('large',large);
+updateTextSize();
+textSizeButton.onclick = () => {
+ largeText = !largeText;
+ updateTextSize();
+ storage.write('large',largeText);
 };
 function seeded(seed){
  let value = 2166136261;
