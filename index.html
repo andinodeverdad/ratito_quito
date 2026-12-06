@@ -455,21 +455,80 @@ function english(level,random){
  };
 }
 const wordLinkRounds = [
- ['sun',['flower','light','rise'],['moon','blue','day','star']],
- ['rain',['bow','coat','drop'],['snow','wind','spring','light']],
- ['book',['case','mark','shop'],['news','school','note','door']],
- ['tea',['cup','pot','spoon'],['milk','coffee','metal','leaf']],
- ['snow',['ball','flake','man'],['ice','cloud','rain','stone']],
- ['foot',['ball','print','step'],['hand','heel','toe','shoe']],
- ['door',['bell','knob','way'],['window','gate','wall','floor']],
- ['sea',['shell','weed','shore'],['lake','pond','river','sand']],
- ['fire',['fly','place','wood'],['camp','smoke','light','torch']],
- ['water',['fall','proof','melon'],['rain','stone','paper','glass']],
- ['time',['keeper','table','piece'],['clock','day','note','watch']],
- ['under',['ground','pass','water'],['mid','deep','sea','down']]
+ // Suave
+ [
+  ['sun',['flower','light','rise'],['moon','blue','day','star']],
+  ['rain',['bow','coat','drop'],['snow','wind','spring','light']],
+  ['book',['case','mark','shop'],['news','school','note','door']],
+  ['tea',['cup','pot','spoon'],['milk','coffee','metal','leaf']],
+  ['bed',['room','time','spread'],['bath','class','sleep','home']],
+  ['back',['pack','yard','seat'],['front','side','camp','school']],
+  ['air',['plane','port','mail'],['sea','rail','road','wind']],
+  ['cup',['cake','board','ful'],['tea','milk','glass','bowl']],
+  ['key',['board','hole','chain'],['door','lock','note','wood']],
+  ['light',['house','bulb','weight'],['lamp','moon','night','day']],
+  ['home',['work','made','sick'],['school','house','work','hand']],
+  ['tooth',['brush','paste','pick'],['hair','paint','nail','shoe']],
+  ['hand',['bag','shake','writing'],['arm','foot','paper','book']],
+  ['mail',['box','bag','room'],['card','letter','news','shoe']],
+  ['news',['paper','room','stand'],['print','letter','book','radio']],
+  ['star',['fish','light','dust'],['sky','night','sea','river']],
+  ['birth',['day','place','mark'],['date','home','time','name']],
+  ['play',['ground','room','time'],['yard','park','game','toy']],
+  ['bread',['box','crumb','stick'],['butter','cake','toast','corn']],
+  ['house',['hold','plant','work'],['home','garden','room','yard']],
+  ['note',['book','pad','worthy'],['paper','work','memo','letter']]
+ ],
+ // Clásico
+ [
+  ['snow',['ball','flake','man'],['ice','cloud','rain','stone']],
+  ['foot',['ball','print','step'],['hand','heel','toe','shoe']],
+  ['door',['bell','knob','way'],['window','gate','wall','floor']],
+  ['sea',['shell','weed','shore'],['lake','pond','river','sand']],
+  ['day',['light','break','dream'],['night','sun','dawn','morning']],
+  ['night',['fall','light','time'],['day','moon','star','evening']],
+  ['moon',['light','beam','walk'],['sun','star','sky','cloud']],
+  ['cow',['boy','bell','hide'],['horse','farm','bull','barn']],
+  ['egg',['shell','plant','cup'],['sea','nut','seed','fruit']],
+  ['ice',['berg','box','breaker'],['snow','frost','air','glass']],
+  ['shoe',['lace','box','horn'],['boot','sock','sole','foot']],
+  ['hair',['cut','brush','line'],['tooth','paint','head','paper']],
+  ['wood',['land','pile','work'],['log','tree','yard','stone']],
+  ['road',['map','block','side'],['wall','path','trail','rail']],
+  ['sail',['boat','cloth','fish'],['row','ship','sea','wind']],
+  ['farm',['house','land','yard'],['barn','field','town','country']],
+  ['black',['smith','top','bird'],['white','red','gray','blue']],
+  ['blue',['print','berry','grass'],['black','red','white','green']],
+  ['ear',['ring','ache','plug'],['nose','head','eye','mouth']],
+  ['eye',['brow','lid','lash'],['face','head','cheek','nose']],
+  ['bare',['foot','back','headed'],['light','big','hard','soft']]
+ ],
+ // Desafío
+ [
+  ['fire',['fly','place','wood'],['camp','smoke','light','torch']],
+  ['water',['fall','proof','melon'],['rain','stone','paper','glass']],
+  ['time',['keeper','table','piece'],['clock','day','note','watch']],
+  ['under',['ground','pass','water'],['mid','deep','sea','down']],
+  ['over',['coat','load','look'],['under','out','up','off']],
+  ['out',['look','fit','break'],['over','in','under','off']],
+  ['down',['pour','stairs','fall'],['up','over','out','rain']],
+  ['up',['hill','grade','roar'],['down','over','high','cross']],
+  ['cross',['walk','word','bow'],['over','side','back','long']],
+  ['side',['walk','bar','kick'],['cross','back','foot','half']],
+  ['after',['noon','glow','thought'],['fore','pre','mid','over']],
+  ['fore',['cast','see','finger'],['back','front','over','out']],
+  ['high',['light','way','land'],['low','over','side','mid']],
+  ['half',['way','time','back'],['full','mid','over','under']],
+  ['break',['fast','down','through'],['fall','close','pass','walk']],
+  ['head',['band','light','quarters'],['hand','back','fore','foot']],
+  ['tail',['gate','light','spin'],['head','side','back','turn']],
+  ['wind',['shield','mill','pipe'],['rain','snow','storm','air']],
+  ['honey',['bee','comb','suckle'],['bumble','sweet','sugar','wax']],
+  ['bird',['house','seed','cage'],['dog','fish','mouse','garden']]
+ ]
 ];
 function wordLinks(level,random){
- const available = wordLinkRounds.slice(level*4,level*4+4);
+ const available = wordLinkRounds[level];
  const [answer,words,alternatives] = available[pick(random,available.length)];
  return {
   prompt:'Which word goes before each of these to make three familiar words?',
