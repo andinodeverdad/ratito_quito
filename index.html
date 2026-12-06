@@ -2,7 +2,7 @@
 <html lang="es-EC">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Juegos diarios de memoria, lógica y atención inspirados en Quito.">
 <title>Un ratito en Quito</title>
 <link rel="icon" href="data:,">
@@ -16,7 +16,13 @@ button:disabled{cursor:default;opacity:.62}
 a{color:inherit;text-underline-offset:.2em}
 :focus-visible{outline:3px solid #824c85;outline-offset:4px}
 [hidden]{display:none!important}
-.shell{width:min(1120px,calc(100% - 48px));margin:auto}
+.shell{
+ width:min(1120px,calc(100% - max(24px,env(safe-area-inset-left)) - max(24px,env(safe-area-inset-right))));
+ margin-inline:auto;
+}
+header{padding-top:env(safe-area-inset-top)}
+button,select,summary{touch-action:manipulation}
+.attention-before,.attention-after-label,.attention-mobile-instructions{display:none}
 header{border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px;flex-wrap:wrap;padding:8px 0}
 .brand{border:0;padding:0;background:none;display:flex;align-items:center;gap:12px;font-family:Georgia,serif;font-size:1.45rem;font-weight:bold;text-align:left}
@@ -52,7 +58,7 @@ select{appearance:none;min-height:48px;padding:8px 37px 8px 13px;border:1px soli
 .english-practice{margin-top:24px;padding:20px 24px;border:1px solid var(--line);border-radius:14px;background:#edf0e6}
 .english-practice h2{font-size:1.85rem}
 .english-actions{display:flex;flex-wrap:wrap;gap:10px}
-footer{border-top:1px solid var(--line);padding:18px 0 29px;font-size:1rem}
+footer{border-top:1px solid var(--line);padding:18px 0 max(29px,env(safe-area-inset-bottom));font-size:1rem}
 summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:650}
 .panel{max-width:770px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,48px)}
 .game-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px}
@@ -69,14 +75,74 @@ ol.puzzle,.clue-list{padding-inline-start:2.7rem}
 .feedback:not(:empty){background:#edf2e8;border-radius:9px;padding:12px 16px}
 .word-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0;padding:0}
 .word-list li{border-radius:8px;background:#edf2e8;padding:8px 15px;font-weight:650}
-@media(max-width:750px){.hero{grid-template-columns:1fr}.hero-picture{min-height:205px}.cards{grid-template-columns:1fr}.shell{width:calc(100% - 32px)}}
-@media(max-width:420px){.choices{grid-template-columns:1fr}.brand{font-size:1.2rem}.bar{gap:8px}.text-size{padding:8px 10px}}
+@media (max-width:750px), (max-height:500px) and (pointer:coarse){
+ .shell{
+  width:calc(100% - max(14px,env(safe-area-inset-left)) - max(14px,env(safe-area-inset-right)));
+  margin-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right));
+ }
+ main{padding-block:14px 24px}
+ .bar{min-height:64px;gap:6px 10px}
+ .brand{min-height:48px;gap:7px;font-size:1.15rem;flex:1 1 min-content}
+ .mark{width:31px;height:31px;flex:none;font-size:1.15rem}
+ .text-size{min-height:48px;padding:7px 10px}
+ .hero{grid-template-columns:1fr;border-radius:14px}
+ .hero-copy{padding:18px}
+ .hero-copy h1{font-size:clamp(2rem,8vw,2.75rem);letter-spacing:-.035em}
+ .hero-copy p:not(.kicker){margin:.55em 0;line-height:1.4}
+ .hero .primary{margin-top:6px;width:100%}
+ .hero-picture{min-height:clamp(92px,25vw,145px);background-position:center 48%}
+ .practice-head{align-items:center;margin:22px 0 12px;gap:9px 12px}
+ .practice-head h2,.english-practice h2{font-size:1.6rem}
+ .cards{grid-template-columns:1fr;gap:9px}
+ .card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;padding:12px 14px}
+ .card-icon{grid-row:1 / span 2;margin:0;width:36px;height:36px}
+ .card-title{font-size:1.3rem}
+ .card-desc{grid-column:2;line-height:1.35}
+ .card-action{display:none}
+ .english-practice{margin-top:16px;padding:15px}
+ .english-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:8px}
+ .english-actions .control{padding-inline:8px;line-height:1.25}
+ .panel{padding:15px;border-radius:14px}
+ .game-top{margin-bottom:13px;gap:8px}
+ .game-top .control{padding:7px 10px}
+ .puzzle{font-size:1.3rem;padding-block:12px;margin-block:12px}
+ .choices{gap:8px;margin-block:12px}
+ .choice{min-height:52px;line-height:1.3;padding:9px 8px}
+ .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:8px;margin-top:12px}
+ .actions .primary{grid-column:1 / -1}
+ .actions button{padding-inline:8px;line-height:1.3}
+ .attention-desktop{display:none}
+ p.attention-mobile-instructions{display:block}
+ .attention-choices{grid-template-columns:1fr}
+ .attention-choices .choice{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  padding:10px 12px;text-align:start;align-items:start;
+ }
+ .attention-before,.attention-after-label{display:block}
+ .attention-before{border-inline-end:1px solid var(--line);padding-inline-end:8px}
+ .attention-pair-label{display:block;font-size:.875rem;color:var(--muted);font-weight:650}
+ .attention-choices .choice[aria-pressed="true"]::before{content:none}
+ .attention-choices .choice[aria-pressed="true"] .attention-after-label::before{content:"✓ "}
+}
+@media (min-width:650px) and (max-height:500px) and (pointer:coarse){
+ .hero{grid-template-columns:1.8fr 1fr}
+ main{padding-top:10px}
+ .bar{min-height:56px;padding-block:3px}
+ .hero-copy{padding:12px 16px}
+ .hero-copy h1{font-size:2rem}
+ .hero-copy .kicker{margin-bottom:6px}
+ .hero-picture{min-height:0}
+}
+@media (max-width:370px){
+ .hero-copy,.panel{padding-inline:12px}
+ .text-size{padding-inline:8px}
+}
 </style>
 </head>
 <body>
 <header><div class="shell bar">
 <button class="brand" id="home"><span class="mark" aria-hidden="true">❋</span>Un ratito en Quito</button>
-<button class="control text-size" id="text-size" aria-pressed="false">Letra más grande</button>
+<button class="control text-size" id="text-size" aria-pressed="false">Letra grande</button>
 </div></header>
 <main class="shell">
 <section id="landing" aria-labelledby="home-title">
@@ -389,11 +455,14 @@ function render(){
   game.append(element('p',puzzle.scene+' ¿Qué número sigue?'),element('p',puzzle.display,'puzzle'));
  }
  if(kind==='attention'){
-  game.append(element('p','Compare los dos apuntes. Escoja la línea que cambió en el apunte nuevo.'));
-  game.append(element('h3','Apunte original'));
-  const original = element('ol','','puzzle');
+  game.append(
+   element('p','Compare los dos apuntes. Escoja la línea que cambió en el apunte nuevo.','attention-desktop'),
+   element('p','Compare cada par de apuntes y toque el que cambió.','attention-mobile-instructions'),
+   element('h3','Apunte original','attention-desktop')
+  );
+  const original = element('ol','','puzzle attention-desktop');
   puzzle.original.forEach(text => original.append(element('li',text)));
-  game.append(original,element('h3','Apunte nuevo'));
+  game.append(original,element('h3','Apunte nuevo','attention-desktop'));
  }
  if(englishGame){
   const clues = element('ul','','puzzle clue-list');
@@ -402,7 +471,7 @@ function render(){
  }
  if(kind==='english') game.append(element('p','¿Cómo se dice en inglés?'),element('p',puzzle.word,'puzzle'));
  if(isMemory(kind)) game.append(element('p','Escoja las '+puzzle.answers.length+' cosas que estaban en la lista.'));
- const choices = element('div','','choices');
+ const choices = element('div','',kind==='attention'?'choices attention-choices':'choices');
  const message = element('p','','feedback');
  message.setAttribute('role','status');
  const check = button(englishGame?'Check answer':'Revisar respuesta',()=>checkAnswer(message),'primary');
@@ -422,6 +491,13 @@ function render(){
    message.textContent = '';
    for(const other of choices.children) other.setAttribute('aria-pressed',chosen.has(other.dataset.value));
   },'choice');
+  if(kind==='attention'){
+   const before = element('span','','attention-before');
+   before.append(element('span','Original','attention-pair-label'),element('span',puzzle.original[index]));
+   const after = element('span','','attention-after-label');
+   after.append(element('span','Nuevo','attention-pair-label'),element('span',text));
+   option.replaceChildren(element('span',option.textContent,'attention-desktop'),before,after);
+  }
   if(inEnglish) option.lang = 'en';
   option.dataset.value = value;
   option.setAttribute('aria-pressed',chosen.has(value));
